@@ -1,0 +1,6 @@
+[submodule "src/fairmotion"]
+	path = src/fairmotion
+	url = https://github.com/sunny-Codes/fairmotion.git
+[submodule "src/rechoir/Pointnet2_PyTorch"]
+	path = src/rechoir/Pointnet2_PyTorch
+	url = https://github.com/erikwijmans/Pointnet2_PyTorch.git
