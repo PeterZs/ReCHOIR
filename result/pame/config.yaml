@@ -1,0 +1,68 @@
+model:
+  Decoder:
+    heads_num: 16
+    hid_lyrs:
+    - 16
+    - 16
+    - 16
+    part_emb_dim: 8
+    tgt_all_lyr: true
+    type: GATDec
+  Encoder:
+    heads_num: 16
+    hid_lyrs:
+    - 16
+    - 16
+    - 16
+    type: GATEnc
+  part_num: 6
+  z_dim: 32
+representation:
+  out:
+  - r
+  - q
+  - c
+  pose:
+  - q
+  - p
+  - r
+  - pv
+  - qv
+  - pprev
+  - c
+  skel:
+  - lo
+  - go
+train:
+  batch_size: 256
+  consq_n: 8
+  copy_orig_contact: false
+  epoch_num: 300
+  grad_max_norm: 0.5
+  learning_rate: 0.003
+  loss:
+    c: 1
+    cv: 6
+    jerk: 0.2
+    p: 0.01
+    pen: 0.1
+    pv: 1
+    q: 5
+    r: 10
+    slide: 6
+    z_g: 1
+    z_p: 0.25
+  lr_schedule:
+    gamma: 0.99
+    min: 0.0003
+  metric:
+  - qR
+  - ra_xz
+  - pa
+  - slide
+  - jerk
+  - pen
+  save_per: 30
+train_data:
+  dir: ReCHOIR/train/PAME/motion/processed
+  mask: []
